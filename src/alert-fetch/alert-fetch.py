@@ -5,6 +5,8 @@ import time
 
 import httpx  # type: ignore
 
+from src.main import clear, write_json
+
 # Loading JSON stuff
 with open("config.json", "r") as file:
     config = json.load(file)
@@ -14,18 +16,7 @@ CAR_API = "https://alerts.globaleas.org/api/v2/"
 monitored = config["monitored"]
 
 
-def clear():
-    # This just clears the terminal output
-    print("\033[2J\033[H", end="")
-    # MAY BE COMMENTED OUT FOR DEBUGGING PURPOSES
-
-
-def writeJSON(input, file="config.json"):
-    with open(file, "w+") as output:
-        json.dump(input, output, indent=4)
-
-
-def showAlerts(alerts):
+def show_alerts(alerts):
     for number, alert in enumerate(alerts, start=1):
         clear()
         print(f"""
@@ -42,16 +33,15 @@ def showAlerts(alerts):
     time.sleep(2)
 
 
-# Getting active alerts
-r = httpx.get(CAR_API + "alerts/active")
-activeAlerts = r.json()
-
 # Main program
 try:
     while True:
+        # Getting active alerts
+        r = httpx.get(CAR_API + "alerts/active")
+        active_alerts = r.json()
+
         clear()
         alerts = []
-        choice = ""
 
         print("ALERT-FETCH\n")
         print("""
@@ -64,23 +54,23 @@ try:
         """)
         choice = input("==> ")
         if choice == "1":
-            if len(activeAlerts) == 0:
+            if len(active_alerts) == 0:
                 print("No active alerts.")
                 time.sleep(2)
                 continue
-            for alert in activeAlerts:
+            for alert in active_alerts:
                 if any(code in monitored for code in alert["fipsCodes"]):
                     alerts.append(alert)
             clear()
-            showAlerts(alerts)
+            show_alerts(alerts)
         elif choice == "2":
-            if len(activeAlerts) == 0:
+            if len(active_alerts) == 0:
                 print("No active alerts.")
                 time.sleep(2)
                 continue
-            alerts = activeAlerts
+            alerts = active_alerts
             clear()
-            showAlerts(alerts)
+            show_alerts(alerts)
         elif choice == "3":
             while True:
                 clear()
@@ -94,7 +84,7 @@ try:
                 elif len(code) == 6:
                     if code not in monitored:
                         monitored.append(code)
-                        writeJSON({"monitored": monitored})
+                        write_json({"monitored": monitored})
                         print(f"FIPS code {code} has been added.")
                         time.sleep(1)
                     else:
@@ -125,7 +115,7 @@ try:
                         time.sleep(1)
                     else:
                         monitored.remove(code)
-                        writeJSON({"monitored": monitored})
+                        write_json({"monitored": monitored})
                         print(f"FIPS code {code} has been removed.")
                         time.sleep(1)
                 else:
@@ -139,14 +129,14 @@ try:
                     time.sleep(1)
                     break
                 print("Are you sure you want to clear FIPS codes? (y/N)")
-                clearConfirm = input("==> ").lower()
-                if clearConfirm == "y":
+                fips_clear_confirm = input("==> ").upper()
+                if fips_clear_confirm == "Y":
                     monitored = []
-                    writeJSON({"monitored": monitored})
+                    write_json({"monitored": monitored})
                     print("All FIPS codes cleared.")
                     time.sleep(1)
                     break
-                elif clearConfirm == "n" or len(clearConfirm) == 0:
+                elif fips_clear_confirm in ("N", ""):
                     break
                 else:
                     pass
