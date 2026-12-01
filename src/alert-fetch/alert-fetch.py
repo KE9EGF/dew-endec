@@ -13,12 +13,8 @@ with open("config.json", "r") as file:
 
 # Variables and crap
 CAR_API = "https://alerts.globaleas.org/api/v2/"
-<<<<<<< HEAD
-MONITORED = config["MONITORED"]
-=======
-MONITORED = config["monitored"]
->>>>>>> f7b7d27b84e53909f605277d1e4ee8a6dbbbb942
 
+MONITORED = config["MONITORED"]
 
 def show_alerts(alerts):
     for number, alert in enumerate(alerts, start=1):

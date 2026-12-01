@@ -5,7 +5,7 @@ import time
 from random import choice as random_choice
 from re import fullmatch
 
-from src.main import clear
+from main import clear
 
 # Loading JSON stuff
 with open("alert-info.json", "r") as file:

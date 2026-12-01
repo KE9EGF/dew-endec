@@ -24,13 +24,10 @@ Functions:
 Be able to fetch EAS alerts from online being issued with (a) specific FIPS code(s) and output them to a display.
 
 Display on an in-device screen (probably a small monochrome OLED) and play through a small speaker.
-<<<<<<< HEAD
-=======
 
 Basic configuration using the OLED, some buttons, and maybe a rotary encoder?
 
 New idea: Actual NWR reception using a WB IC. Not sure which one.
->>>>>>> f7b7d27b84e53909f605277d1e4ee8a6dbbbb942
 
 Basic configuration using the OLED, some buttons, and maybe a rotary encoder?
 
@@ -87,10 +84,10 @@ II - Getting Serious
 
 - Expand roadmap and this document
 
-<<<<<<< HEAD
 - Implement live alert monitoring/filtering into standby and online NWR station reception (the latter will be harder, may move it)
+
 - Maybe get screen types and alert display output working?
-=======
+
 - Implement live alert monitoring/filtering into standby and NWR station reception (the latter will be harder, may move it)
 - Maybe get screen types and alert display output working?
->>>>>>> f7b7d27b84e53909f605277d1e4ee8a6dbbbb942
+
