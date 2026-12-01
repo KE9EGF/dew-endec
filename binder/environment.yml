@@ -11,6 +11,10 @@ dependencies:
   - pygame
   - httpx
   - uv
+  - pandas
+  - matplotlib
+  - feedparser
+  - rich
   - pip:
     - pyttsx3
     - playsound==1.2.2

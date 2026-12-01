@@ -13,7 +13,7 @@ with open("config.json", "r") as file:
 
 # Variables and crap
 CAR_API = "https://alerts.globaleas.org/api/v2/"
-monitored = config["monitored"]
+MONITORED = config["MONITORED"]
 
 
 def show_alerts(alerts):
@@ -59,7 +59,7 @@ try:
                 time.sleep(2)
                 continue
             for alert in active_alerts:
-                if any(code in monitored for code in alert["fipsCodes"]):
+                if any(code in MONITORED for code in alert["fipsCodes"]):
                     alerts.append(alert)
             clear()
             show_alerts(alerts)
@@ -82,13 +82,13 @@ try:
                     print("Please enter a 6-digit FIPS code.")
                     time.sleep(1)
                 elif len(code) == 6:
-                    if code not in monitored:
-                        monitored.append(code)
-                        write_json({"monitored": monitored})
+                    if code not in MONITORED:
+                        MONITORED.append(code)
+                        write_json({"MONITORED": MONITORED})
                         print(f"FIPS code {code} has been added.")
                         time.sleep(1)
                     else:
-                        print("That FIPS code is already being monitored.")
+                        print("That FIPS code is already being MONITORED.")
                         time.sleep(1)
                 else:
                     print("Please enter a 6-digit FIPS code.")
@@ -96,7 +96,7 @@ try:
         elif choice == "4":
             while True:
                 clear()
-                if len(monitored) == 0:
+                if len(MONITORED) == 0:
                     print("No FIPS codes to remove")
                     time.sleep(1)
                     break
@@ -110,12 +110,12 @@ try:
                     print("Please enter a 6-digit FIPS code to remove.")
                     time.sleep(1)
                 elif len(code) == 6:
-                    if code not in monitored:
-                        print("That FIPS code is already unmonitored.")
+                    if code not in MONITORED:
+                        print("That FIPS code is already unMONITORED.")
                         time.sleep(1)
                     else:
-                        monitored.remove(code)
-                        write_json({"monitored": monitored})
+                        MONITORED.remove(code)
+                        write_json({"MONITORED": MONITORED})
                         print(f"FIPS code {code} has been removed.")
                         time.sleep(1)
                 else:
@@ -124,15 +124,15 @@ try:
         elif choice == "5":
             while True:
                 clear()
-                if len(monitored) == 0:
+                if len(MONITORED) == 0:
                     print("No FIPS codes to clear")
                     time.sleep(1)
                     break
                 print("Are you sure you want to clear FIPS codes? (y/N)")
                 fips_clear_confirm = input("==> ").upper()
                 if fips_clear_confirm == "Y":
-                    monitored = []
-                    write_json({"monitored": monitored})
+                    MONITORED = []
+                    write_json({"MONITORED": MONITORED})
                     print("All FIPS codes cleared.")
                     time.sleep(1)
                     break

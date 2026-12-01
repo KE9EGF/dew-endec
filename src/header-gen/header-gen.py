@@ -146,7 +146,7 @@ try:
                 print(
                     "Enter an issuer callsign up to 8 characters long."
                     "Dashes will be replaced with slashes.\n"
-                    "Examples: WTSP/TV   KLOX/NWS   KSHE/FM"
+                    "Examples: WTSP/TV   KLOX/NWS   KSHE/FM   IND/ISP   IPAWS"
                 )
                 issuer_callsign = input("==> ").upper().replace("-", "/").strip()
                 if len(issuer_callsign) > 8:
@@ -189,8 +189,7 @@ try:
                 ]
                 if all(header_validation):
                     clear("SAME HEADER DECODING - HEADER DETAILS")
-                    print(f"""
-                         Originator: {header[1]}
+                    print(f"""                         Originator: {header[1]}
                          Event:      {header[2]}
                          FIPS Codes: {", ".join(header[3:-3])}
                          Purge Time: {header[-3]}
