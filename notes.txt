@@ -1,4 +1,4 @@
-My horrible homemade EAS ENDEC idea
+raMy horrible homemade EAS ENDEC idea
 
 !! EVERYTHING IN HERE IS SUBJECT TO AS MANY CHANGES AS I PLEASE, ESPECIALLY THE ROADMAP !!
 
@@ -24,10 +24,6 @@ Functions:
 Be able to fetch EAS alerts from online being issued with (a) specific FIPS code(s) and output them to a display.
 
 Display on an in-device screen (probably a small monochrome OLED) and play through a small speaker.
-
-Basic configuration using the OLED, some buttons, and maybe a rotary encoder?
-
-New idea: Actual NWR reception using a WB IC. Not sure which one.
 
 Basic configuration using the OLED, some buttons, and maybe a rotary encoder?
 
@@ -65,29 +61,26 @@ I - The Start: (YOU ARE HERE)
 - Get filtering alerts with specific FIPS codes working *
 - Make a terminal-based menu *
 - Encode/Decode SAME Headers *
-- Finish mock tests in HEADER-GEN #
+- Add preset mock tests in HEADER-GEN #
 - Implement online NWR station reception? (unsure)
 
-I-B - Testing, Testing, Testing
-- Add error detection and handling throughout the project
+I-B - Testing, Testing, Testing:
+- Add/improve error detection and handling throughout the project
 - Handle online failures and malformed data
 - Get configuration working and test edge-cases
 - Make header validation universal
 - Clean up code in preparation for next phase
 
-II - Getting Serious
+II - Getting Serious:
 - Work on synthesizing voices
 - Introduce a new program?
 
 - Modularization: Break up the project into multiple parts for easy usage/development
-- Intertwine the programs for an integrated experience, NECESSARY FOR A PHYSICAL DEVICE
+- Intertwine the programs for an integrated experience, NECESSARY FOR A PHYSICAL DEVICE!
 
 - Expand roadmap and this document
 
 - Implement live alert monitoring/filtering into standby and online NWR station reception (the latter will be harder, may move it)
 
-- Maybe get screen types and alert display output working?
-
-- Implement live alert monitoring/filtering into standby and NWR station reception (the latter will be harder, may move it)
 - Maybe get screen types and alert display output working?
 
