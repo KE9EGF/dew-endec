@@ -163,8 +163,8 @@ try:
             )
             input("Press enter to exit.")
         elif choice == "2":
-            clear("SAME HEADER DECODING - HEADER ENTRY")
             while True:
+                clear("SAME HEADER DECODING - HEADER ENTRY")
                 print(
                     "Input a valid SAME header.\n\n"
                     "Example: ZCZC-CIV-CAE-018000+0600-0921450-IND/ISP-"
@@ -177,30 +177,37 @@ try:
                     .removesuffix("-")
                     .split("-")
                 )
-                header_validation = [
-                    len(header) in range(7, 38),
-                    header[0] == "ZCZC",
-                    header[1] in ORIGINATORS,
-                    header[2] in EVENT_CODES,
-                    all(len(code) == 6 and code.isdecimal() for code in header[3:-3]),
-                    len(header[-3]) == 4 and header[-3].isdecimal(),
-                    len(header[-2]) == 7 and header[-2].isdecimal(),
-                    len(header[-1]) <= 8 and bool(fullmatch(r"[A-Z0-9/]+", header[-1])),
-                ]
+                try:
+                    header_validation = [
+                        len(header) in range(7, 38),
+                        header[0] == "ZCZC",
+                        header[1] in ORIGINATORS,
+                        header[2] in EVENT_CODES,
+                        all(len(code) == 6 and code.isdecimal() for code in header[3:-3]),
+                        len(header[-3]) == 4 and header[-3].isdecimal(),
+                        len(header[-2]) == 7 and header[-2].isdecimal(),
+                        len(header[-1]) <= 8 and bool(fullmatch(r"[A-Z0-9/]+", header[-1])),
+                    ]
+                except IndexError:
+                    print(
+                        "\nInvalid header. Ensure that your header is properly structured."
+                    )
+                    time.sleep(1)
+                    continue
                 if all(header_validation):
                     clear("SAME HEADER DECODING - HEADER DETAILS")
                     print(f"""                         Originator: {header[1]}
                          Event:      {header[2]}
                          FIPS Codes: {", ".join(header[3:-3])}
-                         Purge Time: {header[-3]}
-                         Issue Time: Day {header[-2][0:3]} at {header[-2][3:5]}:{header[-2][5::]} UTC
+                         Purge Time: {int(header[-3][0:2:])} hours and {int(header[-3][2::])} minutes
+                         Issue Time: {dt.datetime.strptime(header[-2][0:3:], "%j").strftime("%m-%d")} at {header[-2][3:5]}:{header[-2][5::]} UTC
                          Callsign:   {header[-1]}
                          """)
                     input("Press enter to exit")
                     break
                 else:
                     print(
-                        "Invalid header. Ensure that your header is properly structured."
+                        "\nInvalid header. Ensure that your header is properly structured."
                     )
                     time.sleep(1)
                     continue
@@ -239,4 +246,5 @@ try:
             print("Select a valid option.")
             time.sleep(1)
 except KeyboardInterrupt:
+    clear()
     sys.exit()
