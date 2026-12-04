@@ -1,15 +1,14 @@
 import datetime as dt
-import json
 import sys
 import time
+from json import load
 from random import choice as random_choice
 from re import fullmatch
 
-from main import clear
+from main import clear, decode_same
 
-# Loading JSON stuff
 with open("alert-info.json", "r") as file:
-    ALERT_INFO = json.load(file)
+    ALERT_INFO = load(file)
 
 EVENT_CODES = ALERT_INFO["EVENT_CODES"]
 ORIGINATORS = ALERT_INFO["ORIGINATORS"]
@@ -169,48 +168,10 @@ try:
                     "Input a valid SAME header.\n\n"
                     "Example: ZCZC-CIV-CAE-018000+0600-0921450-IND/ISP-"
                 )
-                header = (
-                    input("==> ")
-                    .strip()
-                    .replace(" ", "")
-                    .replace("+", "-")
-                    .removesuffix("-")
-                    .split("-")
-                )
+                header = input("==> ")
                 try:
-                    header_validation = [
-                        len(header) in range(7, 38),
-                        header[0] == "ZCZC",
-                        header[1] in ORIGINATORS,
-                        header[2] in EVENT_CODES,
-                        all(len(code) == 6 and code.isdecimal() for code in header[3:-3]),
-                        len(header[-3]) == 4 and header[-3].isdecimal(),
-                        len(header[-2]) == 7 and header[-2].isdecimal(),
-                        len(header[-1]) <= 8 and bool(fullmatch(r"[A-Z0-9/]+", header[-1])),
-                    ]
-                except IndexError:
-                    print(
-                        "\nInvalid header. Ensure that your header is properly structured."
-                    )
-                    time.sleep(1)
-                    continue
-                if all(header_validation):
-                    clear("SAME HEADER DECODING - HEADER DETAILS")
-                    print(f"""                         Originator: {header[1]}
-                         Event:      {header[2]}
-                         FIPS Codes: {", ".join(header[3:-3])}
-                         Purge Time: {int(header[-3][0:2:])} hours and {int(header[-3][2::])} minutes
-                         Issue Time: {dt.datetime.strptime(header[-2][0:3:], "%j").strftime("%m-%d")} at {header[-2][3:5]}:{header[-2][5::]} UTC
-                         Callsign:   {header[-1]}
-                         """)
-                    input("Press enter to exit")
-                    break
-                else:
-                    print(
-                        "\nInvalid header. Ensure that your header is properly structured."
-                    )
-                    time.sleep(1)
-                    continue
+                    decode_same(header)
+                    # finish this
         elif choice == "3":
             while True:
                 clear("EVENT VALIDATION - EVENT ENTRY")
