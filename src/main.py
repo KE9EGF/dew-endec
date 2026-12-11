@@ -1,4 +1,5 @@
 from json import dump, load
+from re import fullmatch
 
 with open("alert-info.json", "r") as file:
     ALERT_INFO = load(file)
@@ -36,12 +37,14 @@ def decode_same(header):
         return e
 
     if all(header_validation):
-        originator = header[1]
-        event = header[2]
-        fips_codes = header[3:-3]
-        purge_time = header[-3]
-        issue_time = header[-2]
-        callsign = header[-1]
+        return {
+            "originator": header[1],
+            "event": header[2],
+            "fips_codes": header[3:-3],
+            "purge_time": header[-3],
+            "issue_time": header[-2],
+            "callsign": header[-1]
+                }
 
 def write_json(input, file="config.json"):
     with open(file, "w+") as output:

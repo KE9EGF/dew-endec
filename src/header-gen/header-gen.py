@@ -3,7 +3,6 @@ import sys
 import time
 from json import load
 from random import choice as random_choice
-from re import fullmatch
 
 from main import clear, decode_same
 
@@ -170,8 +169,19 @@ try:
                 )
                 header = input("==> ")
                 try:
-                    decode_same(header)
-                    # finish this
+                    decoded = decode_same(header)
+                    clear("SAME HEADER DECODING - HEADER DETAILS")
+                    print(f"""
+                    Originator: {ORIGINATORS[decoded["originator"]]}
+                    Event:      {EVENT_CODES[decoded["event"]][0]}
+                    FIPS Codes: {f"{', '.join(decoded["fips_codes"]).removesuffix(',')}"}
+                    Purge Time: {decoded["purge_time"]0:2:]} hours and {decoded["purge_time"][2::]} minutes
+                    Issue Time: Day {decoded["issue_time"][0:3:]} at {decoded["issue_time"[[3:5:]}:{decoded["issue_time"][5::]} UTC
+                    Callsign:   {decoded["callsign"]}
+                    """)
+                except Exception as e:
+                    print(e)
+                    sys.exit()
         elif choice == "3":
             while True:
                 clear("EVENT VALIDATION - EVENT ENTRY")

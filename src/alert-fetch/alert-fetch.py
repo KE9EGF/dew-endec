@@ -21,7 +21,7 @@ def show_alerts(alerts):
         clear()
         print(f"""
         Alert #{number}
-        Type:        {alert["type"]}
+        Event:       {alert["type"]}
         Severity:    {alert["severity"]}
         Start Time:  {alert["startTime"]}
         End Time:    {alert["endTime"]}
@@ -31,7 +31,6 @@ def show_alerts(alerts):
         input("")
     print("No more alerts.")
     time.sleep(2)
-
 
 # Main program
 try:
