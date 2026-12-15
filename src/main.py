@@ -1,11 +1,13 @@
 from json import dump, load
 from re import fullmatch
 
-with open("alert-info.json", "r") as file:
-    ALERT_INFO = load(file)
-
-EVENT_CODES = ALERT_INFO["EVENT_CODES"]
-ORIGINATORS = ALERT_INFO["ORIGINATORS"]
+try:
+    with open("alert-info.json", "r") as file:
+        ALERT_INFO = load(file)
+    EVENT_CODES = ALERT_INFO["EVENT_CODES"]
+    ORIGINATORS = ALERT_INFO["ORIGINATORS"]
+except FileNotFoundError:
+    pass # cry about it
 
 def clear(title=None):
     # This just clears the terminal screen with a title (optional)
@@ -34,7 +36,7 @@ def decode_same(header):
             len(header[-1]) <= 8 and bool(fullmatch(r"[A-Z0-9/]+", header[-1])),
         ]
     except IndexError as e:
-        return e
+        return None
 
     if all(header_validation):
         return {
