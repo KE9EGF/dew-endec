@@ -76,7 +76,6 @@
         "VOW": ["Volcano Warning", "A hazardous volcanic eruption or ashfall is imminent or underway."],
         "WSA": ["Winter Storm Watch", "Heavy snow, sleet, or freezing rain is possible within the watch area."],
         "WSW": ["Winter Storm Warning", "Heavy snow, sleet, or freezing rain is imminent or occurring."],
-        "WWA": ["Winter Weather Advisory", "Light to moderate winter precipitation causing slippery travel conditions."]
     },
 
     "ORIGINATORS": {
@@ -87,6 +86,7 @@
     },
 
     "PRESET_MOCKS": {
-    	
+    	"National Periodic Test": "ZCZC-PEP-NPT-000000+0015-{}-IPAWSCAP-",
+    	"Indiana AMBER Alert": "ZCZC-CIV-CAE-018000+2400-{}-IND/ISP -"
     }
 }
