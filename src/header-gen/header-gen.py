@@ -4,13 +4,7 @@ import time
 from json import load
 from random import choice as random_choice
 
-from main import clear, decode_same
-
-with open("alert-info.json", "r") as file:
-    ALERT_INFO = load(file)
-
-EVENT_CODES = ALERT_INFO["EVENT_CODES"]
-ORIGINATORS = ALERT_INFO["ORIGINATORS"]
+from main import clear, decode_same, EVENT_CODES, ORIGINATORS, FIPS_US, FIPS_CA  # type: ignore[import-untyped]
 
 # The good stuff
 try:
@@ -22,7 +16,7 @@ try:
         4. Generate Preset Mock Tests
         5. Exit      
         """)
-        choice = input("==> ")
+        choice = input("==> ").strip()
         if choice == "1":
             title = "SAME HEADER ENCODING - "
             while True:
@@ -72,18 +66,19 @@ try:
                 ):
                     print("Enter (a) valid 6-digit FIPS code(s).")
                     time.sleep(1)
-                    continue
                 elif len(alert_fips_codes.split(",")) > 31:
                     print("More than 31 codes have been entered. Please try again.")
                     time.sleep(1)
-                    continue
-                alert_fips_codes = list(set(alert_fips_codes.split(",")))
-                print(
-                    "\nThe following FIPS codes have been entered:\n"
-                    f"{', '.join(alert_fips_codes).removesuffix(',')}\n"
-                )
-                time.sleep(2)
-                break
+                else:
+                    alert_fips_codes_list = list(
+                        dict.fromkeys(alert_fips_codes.split(","))
+                    )
+                    print(
+                        "\nThe following FIPS codes have been entered:\n"
+                        f"{', '.join(alert_fips_codes_list).removesuffix(',')}\n"
+                    )
+                    time.sleep(2)
+                    break
             while True:
                 clear(title + "PURGE TIME ENTRY")
                 print(
@@ -147,7 +142,7 @@ try:
                     "Examples: WTSP/TV   KLOX/NWS   KSHE/FM   IND/ISP   IPAWS"
                 )
                 issuer_callsign = input("==> ").upper().replace("-", "/").strip()
-                if len(issuer_callsign) > 8 or len(issuer_callsign) < 1:
+                if len(issuer_callsign) > 8:
                     print("Enter an issuer callsign up to 8 characters long.")
                     time.sleep(1)
                     continue
@@ -157,7 +152,7 @@ try:
             clear(title + "COMPLETED")
             print(
                 "Your SAME Header:\n"
-                f"ZCZC-{org}-{event_type}-{'-'.join(alert_fips_codes)}+{purge_time}-{issue_time}-{issuer_callsign+(' '*(8-len(issuer_callsign)))}-\n"
+                f"ZCZC-{org}-{event_type}-{'-'.join(alert_fips_codes_list)}+{purge_time}-{issue_time}-{issuer_callsign + (' ' * (8 - len(issuer_callsign)))}-\n\n"
             )
             input("Press enter to exit...")
         elif choice == "2":
@@ -168,21 +163,22 @@ try:
                     "Example: ZCZC-CIV-CAE-018000+0600-0921450-IND/ISP -"
                 )
                 header = input("==> ")
-                try:
-                    decoded = decode_same(header)
-                    clear("SAME HEADER DECODING - HEADER DETAILS")
-                    print(f"""                    Originator: {ORIGINATORS[decoded["originator"]]}
-                    Event:      {EVENT_CODES[decoded["event"]][0]}
-                    FIPS Codes: {f"{', '.join(decoded["fips_codes"]).removesuffix(',')}"}
-                    Purge Time: {decoded["purge_time"][0:2:]} hours and {decoded["purge_time"][2::]} minutes
-                    Issue Time: Day {decoded["issue_time"][0:3:]} at {decoded["issue_time"][3:5:]}:{decoded["issue_time"][5::]} UTC
-                    Callsign:   {decoded["callsign"]}
-                    """)
-                    input("Press enter to exit...")
-                    break
-                except Exception as e:
-                    print(e)
-                    sys.exit()
+                decoded = decode_same(header)
+                if not decoded:
+                    print("\nInput a valid SAME header.")
+                    time.sleep(1)
+                    continue
+                clear("SAME HEADER DECODING - HEADER DETAILS")
+                print(f"""           
+                Originator: {ORIGINATORS[decoded["originator"]]}
+                Event:      {EVENT_CODES[decoded["event"]][0]}
+                FIPS Codes: {f"{', '.join(decoded['fips_codes']).removesuffix(',')}"}
+                Purge Time: {decoded["purge_time"][0:2:]} hours and {decoded["purge_time"][2::]} minutes
+                Issue Time: Day {decoded["issue_time"][0:3:]} at {decoded["issue_time"][3:5:]}:{decoded["issue_time"][5::]} UTC
+                Callsign:   {decoded["callsign"]}
+                """)
+                input("Press enter to exit...")
+                break
         elif choice == "3":
             while True:
                 clear("EVENT VALIDATION - EVENT ENTRY")

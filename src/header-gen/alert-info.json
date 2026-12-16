@@ -75,7 +75,7 @@
         "TYW": ["Typhoon Warning", "Typhoon conditions are expected within the area within 36 hours."],
         "VOW": ["Volcano Warning", "A hazardous volcanic eruption or ashfall is imminent or underway."],
         "WSA": ["Winter Storm Watch", "Heavy snow, sleet, or freezing rain is possible within the watch area."],
-        "WSW": ["Winter Storm Warning", "Heavy snow, sleet, or freezing rain is imminent or occurring."],
+        "WSW": ["Winter Storm Warning", "Heavy snow, sleet, or freezing rain is imminent or occurring."]
     },
 
     "ORIGINATORS": {
