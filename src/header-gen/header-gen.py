@@ -4,7 +4,10 @@ import time
 from json import load
 from random import choice as random_choice
 
-from main import clear, decode_same, EVENT_CODES, ORIGINATORS, FIPS_US, FIPS_CA  # type: ignore[import-untyped]
+from main import clear, decode_same, EVENT_CODES, ORIGINATORS, FIPS_US  # type: ignore[import-untyped]
+
+FIPS_US = FIPS_US["FIPS"]
+SUBDIV = FIPS_US["SUBDIV"]
 
 # The good stuff
 try:
@@ -13,8 +16,7 @@ try:
         print("""        1. Encode a Header
         2. Decode a Header
         3. Validate Event Code/View Event Desc. 
-        4. Generate Preset Mock Tests
-        5. Exit      
+        4. Exit      
         """)
         choice = input("==> ").strip()
         if choice == "1":
@@ -73,9 +75,12 @@ try:
                     alert_fips_codes_list = list(
                         dict.fromkeys(alert_fips_codes.split(","))
                     )
+                    areas = []
+                    for code in alert_fips_codes_list:
+                        areas.append(f'{SUBDIV[code[0]]} {FIPS[code[1::]]}')
                     print(
-                        "\nThe following FIPS codes have been entered:\n"
-                        f"{', '.join(alert_fips_codes_list).removesuffix(',')}\n"
+                        "\nThe FIPS codes for the following counties have been entered:\n"
+                        f"{', '.join(areas.removesuffix(","))}\n"
                     )
                     time.sleep(2)
                     break
@@ -207,7 +212,7 @@ try:
                 else:
                     print(f"{event_to_validate} is not a valid event code.")
                     time.sleep(1)
-        elif choice == "5":
+        elif choice == "4":
             clear()
             sys.exit()
         else:

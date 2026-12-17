@@ -83,10 +83,5 @@
         "CIV": "Civil Authorities",
         "WXR": "National Weather Service",
         "EAS": "Broadcast Station/Cable System"
-    },
-
-    "PRESET_MOCKS": {
-    	"National Periodic Test": "ZCZC-PEP-NPT-000000+0015-{}-IPAWSCAP-",
-    	"Indiana AMBER Alert": "ZCZC-CIV-CAE-018000+2400-{}-IND/ISP -"
     }
 }

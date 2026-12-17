@@ -61,8 +61,6 @@ I - The Start: (YOU ARE HERE)
 - Get filtering alerts with specific FIPS codes working *
 - Make a terminal-based menu *
 - Encode/Decode SAME Headers *
-- Add preset mock tests in HEADER-GEN #
-- Implement online NWR station reception? (unsure)
 
 I-B - Testing, Testing, Testing:
 - Add/improve error detection and handling throughout the project
@@ -80,7 +78,7 @@ II - Getting Serious:
 
 - Expand roadmap and this document
 
-- Implement live alert monitoring/filtering into standby and online NWR station reception (the latter will be harder, may move it)
+- Implement live alert monitoring/filtering into standby and ONLINE NWR station reception (the latter will be harder, may move it)
 
 - Maybe get screen types and alert display output working?
 

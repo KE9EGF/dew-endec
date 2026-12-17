@@ -7,14 +7,11 @@ try:
     EVENT_CODES = ALERT_INFO["EVENT_CODES"]
     ORIGINATORS = ALERT_INFO["ORIGINATORS"]
 
-    with open("src/fips-us.json", "r") as file:
+    with open("fips-us.json", "r") as file:
         FIPS_US = load(file)
-    
-    with open("src/fips-ca.json", "r") as file:
-        FIPS_CA = load(file)
-except FileNotFoundError:
-    pass  # cry about it
-
+        
+except FileNotFoundError as e:
+    print(e)
 
 def clear(title=None):
     # This just clears the terminal screen with a title (optional)
