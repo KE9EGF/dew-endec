@@ -6,8 +6,8 @@ from random import choice as random_choice
 
 from main import clear, decode_same, EVENT_CODES, ORIGINATORS, FIPS_US  # type: ignore[import-untyped]
 
-FIPS_US = FIPS_US["FIPS"]
 SUBDIV = FIPS_US["SUBDIV"]
+FIPS = FIPS_US["FIPS"]
 
 # The good stuff
 try:
@@ -80,7 +80,7 @@ try:
                         areas.append(f'{SUBDIV[code[0]]} {FIPS[code[1::]]}')
                     print(
                         "\nThe FIPS codes for the following counties have been entered:\n"
-                        f"{', '.join(areas.removesuffix(","))}\n"
+                        f"{', '.join(areas).removesuffix(",")}\n"
                     )
                     time.sleep(2)
                     break
